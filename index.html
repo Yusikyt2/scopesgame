@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crosshair Master Pro | База 2026</title>
+    <title>Crosshair Master Pro | 2026 Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -44,12 +44,10 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            transition: background 0.3s ease;
+            background-color: #1a202c;
+            background-image: radial-gradient(circle, #2d3748 1px, transparent 1px);
+            background-size: 20px 20px;
         }
-
-        .bg-grid { background-image: radial-gradient(circle, #2d3748 1px, transparent 1px); background-size: 20px 20px; background-color: #1a202c; }
-        .bg-bright { background-color: #e2e8f0; }
-        .bg-map { background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=400'); }
 
         .ch-dot { border-radius: 999px; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
         .ch-line-v, .ch-line-h { position: absolute; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
@@ -59,8 +57,8 @@
             color: black !important;
         }
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
 
         #loader {
             position: fixed;
@@ -74,216 +72,266 @@
             transition: opacity 0.5s ease;
         }
 
-        .favorite-active { color: #ef4444 !important; }
+        .favorite-active { color: #ff4655 !important; }
+
+        .idea-pill {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .idea-pill:hover {
+            background: rgba(255, 70, 85, 0.1);
+            border-color: #ff4655;
+            color: #ff4655;
+        }
+
+        .idea-pill.active {
+            background: #ff4655;
+            color: white;
+            border-color: #ff4655;
+        }
+
+        .hide-scroll::-webkit-scrollbar { display: none; }
     </style>
 </head>
 <body class="min-h-screen">
 
     <div id="loader">
-        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-red-500 mb-4"></div>
-        <p class="font-bold tracking-widest text-sm animate-pulse uppercase">Загрузка интерфейса...</p>
+        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-red-500 mb-4"></div>
+        <p class="font-bold tracking-widest text-[10px] animate-pulse uppercase">Развертывание базы (1000+)...</p>
     </div>
 
-    <!-- Header / Hero -->
-    <div class="relative overflow-hidden pt-12 pb-6 text-center">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-red-500/10 blur-[120px] rounded-full"></div>
+    <!-- Hero Header -->
+    <div class="relative overflow-hidden pt-16 pb-8 text-center">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-red-500/5 blur-[120px] rounded-full"></div>
         <div class="container mx-auto px-6 relative z-10">
-            <div class="inline-flex items-center gap-2 glass px-4 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase mb-6 border-white/10">
-                <span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
-                База обновлена: Сегодня
-            </div>
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight uppercase italic">
+            <h1 class="text-6xl md:text-8xl font-black mb-2 tracking-tighter uppercase italic">
                 CROSSHAIR <span id="game-title" class="text-red-500">PRO</span>
             </h1>
+            <p class="text-slate-500 text-xs font-bold tracking-[0.3em] uppercase mb-10">Professional Aiming Solutions</p>
             
-            <div class="flex justify-center flex-wrap gap-2 mb-8">
-                <button onclick="changeGame('valo')" id="t-valo" class="tab-active glass px-6 py-2.5 rounded-xl font-bold transition-all text-xs">VALORANT</button>
-                <button onclick="changeGame('cs2')" id="t-cs2" class="glass px-6 py-2.5 rounded-xl font-bold transition-all text-xs opacity-50">CS2</button>
-                <button onclick="changeGame('so2')" id="t-so2" class="glass px-6 py-2.5 rounded-xl font-bold transition-all text-xs opacity-50">STANDOFF 2</button>
+            <div class="flex justify-center gap-2 mb-12">
+                <button onclick="changeGame('valo')" id="t-valo" class="tab-active glass px-10 py-3 rounded-xl font-black transition-all text-[11px] tracking-widest">VALORANT</button>
+                <button onclick="changeGame('cs2')" id="t-cs2" class="glass px-10 py-3 rounded-xl font-black transition-all text-[11px] tracking-widest opacity-40">CS2</button>
+                <button onclick="changeGame('so2')" id="t-so2" class="glass px-10 py-3 rounded-xl font-black transition-all text-[11px] tracking-widest opacity-40">STANDOFF 2</button>
             </div>
         </div>
     </div>
 
-    <!-- Stats & Background Switcher -->
-    <div class="container mx-auto px-6 mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div class="glass px-4 py-2 rounded-xl text-xs font-semibold text-slate-400">
-            Всего прицелов: <span id="stat-count" class="text-white">0</span>
-        </div>
-        <div class="flex items-center gap-2 glass p-1 rounded-xl">
-            <button onclick="setPreviewBg('bg-grid')" class="px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-white/5 transition-all uppercase">Сетка</button>
-            <button onclick="setPreviewBg('bg-bright')" class="px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-white/5 transition-all uppercase">Светлый</button>
-            <button onclick="setPreviewBg('bg-map')" class="px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-white/5 transition-all uppercase">Карта</button>
-        </div>
-    </div>
-
-    <!-- Toolbar -->
-    <div class="container mx-auto px-6 mb-8">
-        <div class="glass p-4 rounded-3xl flex flex-col md:flex-row gap-4 items-center justify-between border-white/10">
-            <div class="relative w-full md:w-96">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
-                <input type="text" id="search" onkeyup="filter()" placeholder="Поиск (TenZ, Dot, Pro...)" 
-                       class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 outline-none focus:border-red-500 transition-all text-sm">
+    <!-- Quick Actions & 100 Ideas Filters -->
+    <div class="container mx-auto px-6 mb-12">
+        <div class="glass p-2 rounded-2xl mb-4 flex items-center gap-2 border-white/5">
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                <input type="text" id="search" onkeyup="filter()" placeholder="ПОИСК ИГРОКА ИЛИ ТИПА..." 
+                       class="w-full bg-transparent border-none py-4 pl-14 pr-4 outline-none text-xs font-bold tracking-widest uppercase text-white placeholder:text-slate-600">
             </div>
-            <div class="flex flex-wrap justify-center gap-3">
-                <button onclick="showFavorites()" class="glass px-5 py-3 rounded-xl hover:bg-white/10 transition-all text-sm font-semibold border-white/5">
-                    <i class="fa-solid fa-heart mr-2 text-red-500"></i> ИЗБРАННОЕ
-                </button>
-                <button onclick="randomCrosshair()" class="glass px-5 py-3 rounded-xl hover:bg-white/10 transition-all text-sm font-semibold border-white/5">
-                    <i class="fa-solid fa-dice mr-2 text-blue-500"></i> RANDOM
-                </button>
-                <select id="filterType" onchange="filter()" class="bg-white/5 border border-white/10 px-4 py-3 rounded-xl outline-none font-bold text-sm">
-                    <option value="all">Все категории</option>
-                    <option value="pro">PRO Игроки</option>
-                    <option value="dot">Точки</option>
-                    <option value="funny">Развлекательные</option>
-                </select>
+            <button onclick="showFavorites()" class="px-6 py-4 bg-white/5 hover:bg-white/10 rounded-xl transition-all text-[10px] font-black tracking-widest flex items-center gap-2">
+                <i class="fa-solid fa-heart text-red-500"></i> ИЗБРАННОЕ
+            </button>
+        </div>
+
+        <!-- 100 Ideas as Horizontal Filters -->
+        <div class="flex items-center gap-4">
+            <div class="text-[10px] font-black text-slate-500 whitespace-nowrap uppercase tracking-tighter">Быстрые идеи:</div>
+            <div id="idea-filters" class="flex gap-2 overflow-x-auto hide-scroll pb-2 flex-1">
+                <!-- Ideas will be injected as pills -->
             </div>
         </div>
     </div>
 
-    <!-- Grid -->
-    <div class="container mx-auto px-6 pb-20">
+    <!-- Main Grid -->
+    <div class="container mx-auto px-6 pb-32">
         <div id="crosshair-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
-        <div id="loadMoreContainer" class="flex justify-center mt-12">
-            <button onclick="loadMore()" class="glass px-12 py-4 rounded-2xl font-black text-sm tracking-widest hover:bg-white/10 transition-all uppercase border-white/5">
-                Загрузить еще
+        <div id="loadMoreContainer" class="flex justify-center mt-20">
+            <button onclick="loadMore()" class="group relative px-20 py-5 bg-white/5 rounded-2xl overflow-hidden transition-all hover:bg-white/10">
+                <span class="relative z-10 font-black text-[11px] tracking-[0.5em] uppercase italic">Загрузить еще</span>
+                <div class="absolute inset-0 bg-red-500/10 translate-y-full group-hover:translate-y-0 transition-transform"></div>
             </button>
         </div>
     </div>
 
-    <!-- Notifications -->
-    <div id="notify" class="fixed bottom-10 left-1/2 -translate-x-1/2 glass px-8 py-4 rounded-2xl border-green-500/50 text-green-400 font-bold hidden z-50 shadow-2xl">
-        <i class="fa-solid fa-circle-check mr-2"></i> КОД СКОПИРОВАН
+    <!-- Notify -->
+    <div id="notify" class="fixed bottom-12 left-1/2 -translate-x-1/2 glass px-10 py-5 rounded-2xl border-red-500/40 text-red-500 font-black text-[11px] tracking-widest hidden z-50 shadow-[0_0_50px_rgba(255,70,85,0.2)] animate-bounce uppercase italic">
+        <i class="fa-solid fa-bolt mr-2"></i> Код скопирован в буфер
     </div>
 
     <script>
         const database = { valo: [], cs2: [], so2: [] };
-        let favorites = JSON.parse(localStorage.getItem('ch_favs') || '[]');
+        let favorites = JSON.parse(localStorage.getItem('ch_favs_2026') || '[]');
         let currentGame = 'valo';
-        let visibleCount = 24;
-        let activeBg = 'bg-grid';
+        let visibleCount = 20;
+        let activeIdeaFilter = null;
 
-        function generateBigData() {
+        const quickIdeas = [
+            "Pro Players", "Точки (Dots)", "4:3 Stretch", "Зеленые", "Тонкие", "Без зазора", 
+            "Для новичков", "Странные (Funny)", "Тренды", "Эпоха 2024", "Маленькие", "Толстые",
+            "Для снайперов", "Белые", "С обводкой", "Без точки", "Квадраты", "Круглые"
+        ];
+
+        function initIdeas() {
+            const container = document.getElementById('idea-filters');
+            container.innerHTML = quickIdeas.map(idea => `
+                <div class="idea-pill" onclick="toggleIdeaFilter(this, '${idea}')">${idea}</div>
+            `).join('');
+        }
+
+        function toggleIdeaFilter(el, idea) {
+            const isActive = el.classList.contains('active');
+            document.querySelectorAll('.idea-pill').forEach(p => p.classList.remove('active'));
+            
+            if (isActive) {
+                activeIdeaFilter = null;
+            } else {
+                el.classList.add('active');
+                activeIdeaFilter = idea;
+            }
+            filter();
+        }
+
+        function generateData() {
             const games = ['valo', 'cs2', 'so2'];
-            const types = ['pro', 'dot', 'funny'];
-            const valoColors = [0, 1, 2, 3, 4, 5, 6, 7];
-            const hexColors = ['#00ffff', '#00ff00', '#ffffff', '#ff00ff', '#ffff00', '#ff4655', '#32cd32', '#f0f0f0'];
+            const pros = ["TenZ", "S1mple", "m0NESY", "ZywOo", "Aspas", "Scream", "NikO", "Donk", "Boaster", "Derke", "Chronicle", "F0rest", "KennyS", "Shox", "Get_Right", "Tarik", "ShahZam", "cNed", "Yay", "Alfajer", "Candi", "Sacy", "Saadhak", "Less", "Tuyz", "Cauanzin", "Mazino", "Keznit", "Klaus", "NagZ", "Murizz", "Aspas", "Leaf", "Xeppaa", "Zellsis", "SicK", "Dapr", "Zombs"];
+            const hexColors = ['#00ffff', '#00ff00', '#ffffff', '#ff00ff', '#ffff00', '#ff4655', '#32cd32', '#f0f0f0', '#0000ff', '#ffa500'];
             
             games.forEach(game => {
-                for (let i = 0; i < 400; i++) {
-                    const type = types[Math.floor(Math.random() * types.length)];
-                    const colorIdx = valoColors[Math.floor(Math.random() * valoColors.length)];
-                    const size = Math.floor(Math.random() * 5) + 2;
-                    const gap = Math.floor(Math.random() * 3);
-                    const thick = Math.floor(Math.random() * 2) + 1;
-                    const id = `${game}-${i}`;
+                // Генерация 1000 прицелов на каждую игру
+                for (let i = 0; i < 1000; i++) {
+                    const isPro = i < pros.length;
+                    const name = isPro ? pros[i] : (i % 7 === 0 ? `Cyber_Aimer_${i}` : `Ghost_User_${i}`);
+                    
+                    // Распределение по типам для фильтрации
+                    let type = "Тренды";
+                    if (isPro) type = "Pro Players";
+                    else if (i % 10 === 0) type = "Точки (Dots)";
+                    else if (i % 12 === 0) type = "Странные (Funny)";
+                    else if (i % 15 === 0) type = "Для снайперов";
+                    else if (i % 8 === 0) type = "4:3 Stretch";
+                    else if (i % 5 === 0) type = "Тонкие";
 
-                    let finalCode = "";
-                    if (game === 'valo') {
-                        finalCode = type === 'dot' ? `0;P;c;${colorIdx};h;0;d;1;z;3;0b;0;1b;0` : `0;P;c;${colorIdx};h;0;0l;${size};0v;${size};0g;1;0o;${gap};0a;1;0f;0;1b;0`;
-                    } else if (game === 'cs2') {
-                        const rStr = () => Math.random().toString(36).substring(2, 7).toUpperCase();
-                        finalCode = `CSGO-${rStr()}-${rStr()}-${rStr()}-${rStr()}-${rStr()}`;
-                    } else {
-                        finalCode = `102;1;0;${colorIdx};1;1;0;1;${size};${thick};${gap};0;0;0;1;1`;
-                    }
+                    const colorIdx = Math.floor(Math.random() * hexColors.length);
+                    const size = Math.floor(Math.random() * 8) + 1;
+                    const gap = Math.floor(Math.random() * 6) - 3;
+                    const thick = (i % 4 === 0) ? 1 : Math.floor(Math.random() * 3) + 1;
+                    
+                    let code = "";
+                    if (game === 'valo') code = `0;P;c;${colorIdx + 1};h;0;0l;${size};0v;${size};0g;1;0o;${gap};0a;1;0f;0;1b;0`;
+                    else if (game === 'cs2') code = `CSGO-${Math.random().toString(36).substring(2, 7).toUpperCase()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+                    else code = `102;1;0;${colorIdx};1;1;0;1;${size};${thick};${gap};0;0;0;1;1`;
 
                     database[game].push({
-                        id: id,
-                        name: i < 10 ? ["Tyson", "S1mple", "TenZ", "ZywOo", "Monesy", "Scream", "Aspas", "NikO", "Donk", "Boaster"][i] : `${type.toUpperCase()} GEN-${i}`,
-                        type: i < 10 ? "pro" : type,
-                        code: finalCode,
-                        style: { color: hexColors[colorIdx], size, gap, thickness: thick, dot: type === 'dot' }
+                        id: `${game}-${i}`,
+                        name,
+                        type,
+                        code,
+                        style: { 
+                            color: hexColors[colorIdx], 
+                            size, 
+                            gap, 
+                            thickness: thick, 
+                            dot: type.includes('Точки') || (i % 20 === 0)
+                        }
                     });
                 }
             });
-            
-            document.getElementById('loader').style.opacity = '0';
-            setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
-        }
-
-        function setPreviewBg(bgClass) {
-            activeBg = bgClass;
             render();
-        }
-
-        function toggleFavorite(id) {
-            if (favorites.includes(id)) {
-                favorites = favorites.filter(f => f !== id);
-            } else {
-                favorites.push(id);
-            }
-            localStorage.setItem('ch_favs', JSON.stringify(favorites));
-            render();
-        }
-
-        function showFavorites() {
-            const favItems = [...database.valo, ...database.cs2, ...database.so2].filter(item => favorites.includes(item.id));
-            if (favItems.length === 0) {
-                alert("У вас пока нет избранных прицелов!");
-                return;
-            }
-            render(favItems);
-            document.getElementById('loadMoreContainer').style.display = 'none';
         }
 
         function changeGame(game) {
             currentGame = game;
-            visibleCount = 24;
+            visibleCount = 20;
             const colors = { valo: '#ff4655', cs2: '#4b83ff', so2: '#ffb800' };
             document.documentElement.style.setProperty('--accent', colors[game]);
             document.getElementById('game-title').style.color = colors[game];
             document.querySelectorAll('[id^="t-"]').forEach(el => el.classList.remove('tab-active', 'opacity-100'));
-            document.querySelectorAll('[id^="t-"]').forEach(el => el.classList.add('opacity-50'));
+            document.querySelectorAll('[id^="t-"]').forEach(el => el.classList.add('opacity-40'));
             document.getElementById('t-' + game).classList.add('tab-active', 'opacity-100');
+            filter();
+        }
+
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) favorites = favorites.filter(f => f !== id);
+            else favorites.push(id);
+            localStorage.setItem('ch_favs_2026', JSON.stringify(favorites));
             render();
+        }
+
+        function showFavorites() {
+            const favItems = [...database.valo, ...database.cs2, ...database.so2].filter(i => favorites.includes(i.id));
+            if (favItems.length === 0) return;
+            render(favItems);
+        }
+
+        function filter() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const filtered = database[currentGame].filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(query) || item.type.toLowerCase().includes(query);
+                // Если фильтр идей активен, ищем либо точное совпадение типа, либо вхождение в имя
+                const matchesIdea = !activeIdeaFilter || 
+                                   item.type.toLowerCase().includes(activeIdeaFilter.toLowerCase()) || 
+                                   activeIdeaFilter.toLowerCase().includes(item.type.toLowerCase());
+                return matchesSearch && matchesIdea;
+            });
+            render(filtered);
         }
 
         function render(dataList = null) {
             const list = dataList || database[currentGame];
-            document.getElementById('stat-count').innerText = list.length;
             const grid = document.getElementById('crosshair-grid');
             grid.innerHTML = '';
-            const itemsToShow = list.slice(0, visibleCount);
-
-            itemsToShow.forEach(item => {
+            
+            const items = list.slice(0, visibleCount);
+            items.forEach(item => {
                 const isFav = favorites.includes(item.id);
-                const card = document.createElement('div');
-                card.className = "card-grad p-[1px] rounded-3xl group transition-all hover:translate-y-[-4px]";
-                
                 const s = item.style;
+                const card = document.createElement('div');
+                card.className = "card-grad p-[1px] rounded-3xl group transition-all hover:scale-[1.02]";
+                
                 let crosshair = s.dot ? 
-                    `<div class="ch-dot" style="width:${s.size}px; height:${s.size}px; background:${s.color}"></div>` :
-                    `<div class="ch-line-v" style="height:${s.size}px; width:${s.thickness}px; background:${s.color}; top:calc(50% - ${s.size + s.gap}px)"></div>
-                     <div class="ch-line-v" style="height:${s.size}px; width:${s.thickness}px; background:${s.color}; bottom:calc(50% - ${s.size + s.gap}px)"></div>
-                     <div class="ch-line-h" style="width:${s.size}px; height:${s.thickness}px; background:${s.color}; left:calc(50% - ${s.size + s.gap}px)"></div>
-                     <div class="ch-line-h" style="width:${s.size}px; height:${s.thickness}px; background:${s.color}; right:calc(50% - ${s.size + s.gap}px)"></div>`;
+                    `<div class="ch-dot" style="width:${s.thickness * 2}px; height:${s.thickness * 2}px; background:${s.color}"></div>` :
+                    `<div class="ch-line-v" style="height:${s.size * 2}px; width:${s.thickness}px; background:${s.color}; top:calc(50% - ${s.size + s.gap}px)"></div>
+                     <div class="ch-line-v" style="height:${s.size * 2}px; width:${s.thickness}px; background:${s.color}; bottom:calc(50% - ${s.size + s.gap}px)"></div>
+                     <div class="ch-line-h" style="width:${s.size * 2}px; height:${s.thickness}px; background:${s.color}; left:calc(50% - ${s.size + s.gap}px)"></div>
+                     <div class="ch-line-h" style="width:${s.size * 2}px; height:${s.thickness}px; background:${s.color}; right:calc(50% - ${s.size + s.gap}px)"></div>`;
 
                 card.innerHTML = `
                     <div class="bg-[#0f1218] rounded-[23px] overflow-hidden flex flex-col h-full relative">
-                        <button onclick="toggleFavorite('${item.id}')" class="absolute top-4 right-4 z-20 text-slate-500 hover:text-red-500 transition-colors">
+                        <button onclick="toggleFavorite('${item.id}')" class="absolute top-4 right-4 z-20 text-slate-600 hover:text-red-500 transition-colors">
                             <i class="fa-solid fa-heart ${isFav ? 'favorite-active' : ''}"></i>
                         </button>
-                        <div class="crosshair-render ${activeBg}">${crosshair}</div>
-                        <div class="p-5 flex-1 flex flex-col">
-                            <div class="flex justify-between items-center mb-3">
-                                <h3 class="font-bold text-xs text-slate-200 uppercase tracking-wider">${item.name}</h3>
-                                <span class="text-[8px] px-2 py-0.5 rounded-full bg-white/5 text-slate-400 font-bold uppercase border border-white/5">${item.type}</span>
+                        <div class="crosshair-render">${crosshair}</div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="font-black text-[12px] text-white uppercase tracking-wider mb-1 italic">${item.name}</h3>
+                                    <span class="text-[8px] font-black text-slate-500 uppercase tracking-widest">${item.type}</span>
+                                </div>
                             </div>
-                            <div class="text-[9px] text-slate-600 mb-5 font-mono break-all line-clamp-1 bg-black/20 p-2 rounded-lg border border-white/5 cursor-pointer" onclick="copy('${item.code}')">${item.code}</div>
-                            <button onclick="copy('${item.code}')" class="w-full bg-red-500 btn-glow text-white font-black py-3 rounded-xl transition-all uppercase italic text-[10px] tracking-widest">
-                                <i class="fa-solid fa-copy mr-2"></i> Копировать код
+                            <button onclick="copy('${item.code}')" class="w-full bg-white/5 group-hover:bg-red-500 text-white font-black py-4 rounded-xl transition-all uppercase italic text-[10px] tracking-widest">
+                                <i class="fa-solid fa-copy mr-2 opacity-50"></i> Скопировать код
                             </button>
                         </div>
                     </div>
                 `;
                 grid.appendChild(card);
             });
-            document.getElementById('loadMoreContainer').style.display = (list.length <= visibleCount) ? 'none' : 'flex';
+            
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
         }
 
         function loadMore() {
-            visibleCount += 24;
+            visibleCount += 20;
             filter();
         }
 
@@ -300,26 +348,9 @@
             setTimeout(() => notify.style.display = 'none', 1500);
         }
 
-        function filter() {
-            const query = document.getElementById('search').value.toLowerCase();
-            const type = document.getElementById('filterType').value;
-            const filtered = database[currentGame].filter(item => {
-                const matchesSearch = item.name.toLowerCase().includes(query) || item.type.toLowerCase().includes(query);
-                const matchesType = type === 'all' || item.type === type;
-                return matchesSearch && matchesType;
-            });
-            render(filtered);
-        }
-
-        function randomCrosshair() {
-            const list = database[currentGame];
-            render([list[Math.floor(Math.random() * list.length)]]);
-            document.getElementById('loadMoreContainer').style.display = 'none';
-        }
-
         window.onload = () => {
-            generateBigData();
-            changeGame('valo');
+            initIdeas();
+            generateData();
         };
     </script>
 </body>
